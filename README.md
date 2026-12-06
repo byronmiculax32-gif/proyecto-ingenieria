@@ -54,10 +54,24 @@ Resultado esperado en B: `Firma de A: VÁLIDA` y el mensaje original descifrado.
 **4. Verificar TLS con la CA propia**
 
 ```
-curl.exe -v --cacert certs/ca.crt https://localhost:8443/api/claves/A
+openssl s_client -connect localhost:8443 -CAfile certs/ca.crt -brief
 ```
 
-Debe mostrar `TLSv1.3`, `TLS_AES_256_GCM_SHA384`, `X25519` y `SSL certificate verify ok`. Sin `--cacert` falla con el error 60 (certificado no confiable), igual que un navegador antes de confiar en `ca.crt`.
+Debe mostrar `Protocol version: TLSv1.3`, `Ciphersuite: TLS_AES_256_GCM_SHA384`, `Peer certificate: CN=api.local` y `Verification: OK`. Cuando se quede esperando, presiona `Ctrl+C` para salir (el error `unexpected eof` del final es normal: no se envió ninguna petición HTTP).
+
+Para comprobar que sin la CA el certificado no es confiable:
+
+```
+curl.exe https://localhost:8443/api/claves/A
+```
+
+Debe fallar con el error 60 (certificado no confiable), igual que un navegador antes de confiar en `ca.crt`.
+
+Si quieres probar un endpoint con la CA usando `curl.exe` en Windows, agrega `--ssl-no-revoke` (una CA local no tiene servicio de revocación):
+
+```
+curl.exe --ssl-no-revoke --cacert certs/ca.crt https://localhost:8443/api/claves/A
+```
 
 Para ver el candado en el navegador: importar `certs/ca.crt` como entidad raíz de confianza y agregar `127.0.0.1 api.local` al archivo hosts.
 
