@@ -85,6 +85,4 @@ En Linux/macOS usa `export VARIABLE=valor`.
 - Limitación: la API guarda los mensajes en memoria, así que se pierden al reiniciarla. Es un prototipo académico.
 - Limitación: cualquier cliente puede registrar la clave de un nodo; no hay autenticación de nodos (mTLS sería la mejora).
 
-## Uso de IA
 
-Documentar aquí qué generó la IA, qué se revisó con la lista de control de la Clase 2 (ECB, IV repetido, MD5/SHA-1, clave en el código, sin autenticación) y qué se corrigió.
