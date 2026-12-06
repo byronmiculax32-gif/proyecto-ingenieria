@@ -1,0 +1,10 @@
+certs/ca.key
+certs/servidor.key
+certs/*.csr
+certs/*.srl
+*.pem
+__pycache__/
+.venv/
+llaves/
+certs/*.crt
+certs/*.ext

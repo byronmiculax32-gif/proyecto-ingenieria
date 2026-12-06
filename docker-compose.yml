@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./api
+    ports: ["8443:443"]
+    volumes: ["./certs:/certs:ro"]
+    networks:
+      default:
+        aliases: [api.local]
+  punto-a:
+    build: ./cliente
+    environment: [NODO=A]
+    volumes: ["./certs/ca.crt:/certs/ca.crt:ro", "llaves-a:/llaves"]
+    depends_on: [api]
+  punto-b:
+    build: ./cliente
+    environment: [NODO=B]
+    volumes: ["./certs/ca.crt:/certs/ca.crt:ro", "llaves-b:/llaves"]
+    depends_on: [api]
+volumes:
+  llaves-a:
+  llaves-b:
